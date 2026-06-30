@@ -37,12 +37,12 @@
       "nav.visit": "Посета",
       "nav.viewMenu": "Види мени",
       "hero.kicker": "Охрид · рустик-шик",
-      "hero.tagline": "Специјална кафе преку ден. Премиум пијалоци и вино преку ноќ.<br />Уденет агол на Охрид — издлабен во камен и топла светлина.",
+      "hero.tagline": "Специјално кафе преку ден. Врвни пијалоци и вино преку ноќ.<br />Пријатен агол на Охрид — издлабен во камен и топла светлина.",
       "hero.explore": "Истражете го менито",
       "hero.findus": "Најдете не",
       "story.eyebrow": "Нашата приказна",
       "story.title": "Каде денот<br/>се задржува во ноќта.",
-      "story.p1": "Скриен во вековна камена куќа во стариот дел на Охрид, КЕРАЛ е место за средба на бавни утра и долги вечери. Изложени греди, рачно нанесени камени ѕидови и меки кадифени фотељи ја создаваат сцената — топла, интимна просторија што изгледа откриена, а не дизајнирана.",
+      "story.p1": "Скриен во вековна камена куќа во стариот дел на Охрид, КЕРАЛ е место за средба на бавни утра и долги вечери. Изложени греди, рачно нанесени камени ѕидови и меки кадифени фотели ја создаваат сцената — топла, интимна просторија што изгледа откриена, а не дизајнирана.",
       "story.p2": "Од првите зраци точиме богато италијанско еспресо и Vergnano класици, а подоцна во ноќта точиме Macallan, едносортни македонски вина и вистинска ракија. Една просторија, две атмосфери — дојдете какви што сте.",
       "story.stat1": "пијалоци во менито",
       "story.stat2": "виски и слад",
@@ -172,8 +172,8 @@
   const state = { group: "coffee", chip: "all" };
 
   // which category title to show as primary in the active language
-  const catPrimary = (sec) => (currentLang === "mk" ? sec.title : sec.titleEn) || sec.titleEn || sec.title;
-  const catSub = (sec) => (currentLang === "mk" ? sec.titleEn : sec.title);
+  const catPrimary = (sec) => (currentLang === "mk" ? (sec.titleMk || sec.title) : sec.titleEn) || sec.titleEn || sec.title;
+  const catSub = (sec) => (currentLang === "mk" ? sec.titleEn : (sec.titleMk || sec.title));
 
   function sectionsForGroup(group) {
     if (group === "all") return SECTIONS;
@@ -209,13 +209,15 @@
       : `<div class="item__thumb is-empty">·</div>`;
     const star = it.featured ? ` <span class="item__star" title="Signature">★</span>` : "";
     const amount = it.amount ? `<span class="item__amount">${esc(it.amount)}</span>` : "";
-    const desc = it.desc ? `<p class="item__desc">${esc(trimDesc(it.desc))}</p>` : "";
+    const name = currentLang === "mk" ? (it.nameMk || it.name) : it.name;
+    const descSrc = currentLang === "mk" ? (it.descMk || it.desc) : it.desc;
+    const desc = descSrc ? `<p class="item__desc">${esc(trimDesc(descSrc))}</p>` : "";
     return `
       <article class="item">
         ${thumb}
         <div class="item__body">
           <div class="item__top">
-            <span class="item__name">${esc(tidy(it.name))}${star}</span>
+            <span class="item__name">${esc(tidy(name))}${star}</span>
             <span class="item__dots"></span>
             <span class="item__price">${fmtPrice(it.price)}<small>${esc(CURRENCY)}</small></span>
           </div>
